@@ -6,10 +6,10 @@ export const personalInfo = {
   location: "Chennai, India",
   phone: "+917550365320",
   email: "abdulmalikbj06@gmail.com",
-  github: "https://github.com/Abdulmalik652006",
+  github: "https://github.com/Malik4896/Malik4896",
   linkedin: "https://www.linkedin.com/in/abdul-malik-b-j-1215462ba/",
   portfolio: "https://abdulmalikbj.vercel.app",
-  resumePath: "/Abdul_Malik_Resume.pdf",
+  resumePath: "/Abdul_Malik_BJ_Resume_AIML.pdf",
   photoPath: "/profile.jpg",
   summary: `Final year B.Tech Artificial Intelligence & Data Science student with a strong interest in AI/ML and hands-on skills in Python, SQL, data analysis, and predictive modeling, seeking an entry-level AI/ML Engineer role. Experienced in building data cleaning, EDA, and ML model projects using Pandas, NumPy, Scikit-learn, Matplotlib, and Power BI/Tableau. Strong foundation in statistics, feature engineering, and database querying. Quick learner eager to apply artificial intelligence and machine learning skills to solve real-world problems.`,
   about: {
@@ -105,7 +105,7 @@ export const projectsData = [
       "Automated Report Generation",
       "Historical Trend Analysis & KPI Monitoring"
     ],
-    github: "https://github.com/Abdulmalik652006",
+    github: "https://github.com/Malik4896/Malik4896",
     demo: "#"
   },
   {
@@ -129,12 +129,23 @@ export const projectsData = [
       "Integrated Workspace State Management",
       "Developer Productivity Tooling"
     ],
-    github: "https://github.com/Abdulmalik652006",
+    github: "https://github.com/Malik4896/Malik4896",
     demo: "#"
   }
 ];
 
 export const internshipsData = [
+  {
+    role: "Data Science Intern",
+    company: "AltSense",
+    type: "Internship · 1 month",
+    period: "",
+    accentColor: "blue",
+    points: [
+      "Completed a one-month internship in data science."
+    ],
+    skills: ["Data Science"]
+  },
   {
     role: "DevOps Intern",
     company: "HTGE Technologies Pvt. Ltd.",

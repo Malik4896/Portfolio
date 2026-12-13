@@ -79,7 +79,7 @@ npm run dev
 ## 📬 Connect With Me
 
 - GitHub: https://github.com/Malik4896
-- LinkedIn: Abdul Malik
+- LinkedIn: Abdul Malik B J
 - Email: abdulmalikbj06@gmail.com
 
 ---
