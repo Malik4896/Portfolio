@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, FileText, Mail } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, FileDown, FileText, Mail } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 import { HERO_METRICS, PERSONAL_INFO } from '../data/portfolioData';
 
@@ -101,10 +101,24 @@ export default function Hero({ onOpenResume, onOpenPopup, onJumpToSection }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="font-mono text-sm sm:text-base font-semibold uppercase tracking-[0.2em] text-deep-navy"
+              className="font-mono text-sm sm:text-base font-semibold tracking-[0.12em] text-deep-navy"
             >
-              Code By
+              code by malik
             </motion.p>
+
+            <motion.a
+              href={PERSONAL_INFO.resumePdfPath}
+              download={PERSONAL_INFO.resumeDownloadName}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.04 }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="mt-2.5 inline-flex items-center gap-2 rounded-xl bg-electric px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-600"
+            >
+              <FileDown className="h-4 w-4" />
+              <span>Download Resume</span>
+            </motion.a>
 
             {/* Interactive Main Heading */}
             <motion.button

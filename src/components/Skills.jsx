@@ -166,7 +166,7 @@ export default function Skills({ onOpenPopup }) {
             </div>
           </div>
 
-          {/* Right: Interactive 3D Page-Turning Skills Book */}
+          {/* Right: 3D Open Fanned Page-Turning Skills Book */}
           <div className="lg:col-span-5">
             <div
               onClick={handleBookClick}
@@ -178,141 +178,207 @@ export default function Skills({ onOpenPopup }) {
                   handleBookClick();
                 }
               }}
-              aria-label="Interactive Skills Book — click to turn pages"
-              className="group relative cursor-pointer select-none"
-              style={{ perspective: '1400px' }}
+              aria-label="Interactive 3D Skills Book — click to flip pages"
+              className="group relative cursor-pointer select-none py-4"
+              style={{ perspective: '1600px' }}
             >
-              {/* Stacked Paper Edges (Right & Bottom) */}
-              <div className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-r-3xl rounded-l-lg border border-slate-300 bg-slate-100 shadow-sm" />
-              <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-r-3xl rounded-l-lg border border-slate-300 bg-slate-50 shadow-sm" />
-
-              {/* Main Book Cover + Page */}
-              <div className="relative overflow-hidden rounded-r-3xl rounded-l-lg border border-slate-200 bg-white shadow-[0_22px_50px_rgba(15,23,42,0.1)]">
-                {/* Book Spine */}
+              {/* 3D Open Book Stage */}
+              <div
+                className="relative mx-auto flex w-full max-w-[500px] items-stretch"
+                style={{ transformStyle: 'preserve-3d' }}
+              >
+                {/* Left Open Page Wing (angled inward like the reference open book) */}
                 <div
-                  className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-deep-navy/15 via-slate-200/40 to-transparent"
-                  aria-hidden="true"
-                />
-
-                {/* Top Bookmark & Header */}
-                <div className="flex items-center justify-between border-b border-slate-200 bg-platinum/70 pl-8 pr-6 py-4">
-                  <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-electric">
-                    <BookOpen className="h-4 w-4" />
-                    <span>Skills Book</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-deep-navy">
-                      Page {String(currentPageIndex + 1).padStart(2, '0')} / {String(bookPages.length).padStart(2, '0')}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Animated Turning Page Content */}
-                <div className="relative min-h-[310px] pl-8 pr-6 py-6 sm:pl-10 sm:pr-8 sm:py-7">
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={activePage.id}
-                      initial={{
-                        opacity: 0,
-                        rotateY: pageDirection > 0 ? 55 : -55,
-                        x: pageDirection > 0 ? 24 : -24,
-                      }}
-                      animate={{ opacity: 1, rotateY: 0, x: 0 }}
-                      exit={{
-                        opacity: 0,
-                        rotateY: pageDirection > 0 ? -55 : 55,
-                        x: pageDirection > 0 ? -24 : 24,
-                      }}
-                      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                      style={{ transformOrigin: 'left center', transformStyle: 'preserve-3d' }}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          className="h-2.5 w-2.5 rounded-full shrink-0"
-                          style={{ backgroundColor: activePage.color }}
-                        />
-                        <span className="font-mono text-[11px] uppercase tracking-widest text-slate-500">
-                          Domain Skills
-                        </span>
-                      </div>
-
-                      <h3 className="mt-2 font-space text-2xl sm:text-3xl font-bold text-deep-navy">
-                        {activePage.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs font-mono text-slate-500">
-                        Click the book to flip pages · Click any skill to inspect details
-                      </p>
-
-                      <div className="mt-6 flex flex-wrap gap-2.5">
-                        {activePage.skills.map((skill) => (
-                          <motion.button
-                            key={skill}
-                            type="button"
-                            whileHover={{ scale: 1.04, y: -1 }}
-                            whileTap={{ scale: 0.97 }}
-                            onClick={(e) => handleSkillClick(e, skill, activePage.title)}
-                            className="group/chip inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-platinum px-3.5 py-2 font-mono text-xs font-medium text-deep-navy transition-colors hover:border-electric hover:bg-white hover:text-electric"
-                          >
-                            <span>{skill}</span>
-                            <ArrowUpRight className="h-3 w-3 opacity-50 group-hover/chip:opacity-100" />
-                          </motion.button>
-                        ))}
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                {/* Book Controls Footer */}
-                <div
-                  className="flex items-center justify-between border-t border-slate-200 bg-platinum/60 pl-8 pr-6 py-3"
-                  onClick={(e) => e.stopPropagation()}
+                  className="hidden sm:flex w-28 shrink-0 flex-col justify-between rounded-l-2xl border border-r-0 border-slate-200 bg-gradient-to-r from-slate-100 via-platinum to-white p-4 shadow-[-10px_18px_36px_rgba(15,23,42,0.08)]"
+                  style={{
+                    transformOrigin: 'right center',
+                    transform: 'rotateY(18deg)',
+                  }}
                 >
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setAutoFlip(false);
-                        goToPage(currentPageIndex - 1, -1);
-                      }}
-                      aria-label="Previous skill page"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-deep-navy transition-colors hover:border-electric hover:text-electric"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setAutoFlip(false);
-                        goToPage(currentPageIndex + 1, 1);
-                      }}
-                      aria-label="Next skill page"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-deep-navy transition-colors hover:border-electric hover:text-electric"
-                    >
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
+                  <div>
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-electric">
+                      Index
+                    </span>
+                    <div className="mt-3 space-y-1.5">
+                      {bookPages.map((p, idx) => (
+                        <div
+                          key={p.id}
+                          className={`truncate font-mono text-[10px] transition-colors ${
+                            idx === currentPageIndex
+                              ? 'font-bold text-electric'
+                              : 'text-slate-400'
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, '0')} {p.shortTitle}
+                        </div>
+                      ))}
+                    </div>
                   </div>
+                  <span className="font-mono text-[10px] text-slate-400">
+                    {String(currentPageIndex + 1).padStart(2, '0')} / {String(bookPages.length).padStart(2, '0')}
+                  </span>
+                </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setAutoFlip((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
-                      autoFlip
-                        ? 'border-electric bg-electric text-white'
-                        : 'border-slate-200 bg-white text-deep-navy hover:border-electric hover:text-electric'
-                    }`}
+                {/* Right Spread + Fanned Pages Stack */}
+                <div
+                  className="relative flex-1"
+                  style={{ transformStyle: 'preserve-3d' }}
+                >
+                  {/* Fanned Back Pages (angled away to the right, strictly behind active page) */}
+                  {[3, 2, 1].map((offset) => {
+                    const fanPage = bookPages[(currentPageIndex + offset) % bookPages.length];
+                    return (
+                      <div
+                        key={`${fanPage.id}-fan-${offset}`}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-1 left-0 right-0 rounded-r-2xl border border-slate-300/80 shadow-md transition-transform duration-500"
+                        style={{
+                          zIndex: 10 - offset,
+                          transformOrigin: 'left center',
+                          transform: `translateZ(${-offset * 28}px) translateX(${offset * 12}px) rotateY(${offset * 7}deg)`,
+                          backgroundColor:
+                            offset === 1 ? '#F8FAFC' : offset === 2 ? '#F1F5F9' : '#E2E8F0',
+                        }}
+                      >
+                        <div
+                          className="absolute right-2.5 top-5 h-10 w-1 rounded-full opacity-75"
+                          style={{ backgroundColor: fanPage.color }}
+                        />
+                      </div>
+                    );
+                  })}
+
+                  {/* Active Front Page (always on top, 100% readable) */}
+                  <div
+                    className="relative z-30 overflow-hidden rounded-r-2xl rounded-l-md sm:rounded-l-none border border-slate-200 bg-white shadow-[0_22px_50px_rgba(15,23,42,0.12)]"
+                    style={{
+                      transformOrigin: 'left center',
+                      transformStyle: 'preserve-3d',
+                    }}
                   >
-                    {autoFlip ? (
-                      <>
-                        <Pause className="h-3 w-3" />
-                        <span>Auto Flipping</span>
-                      </>
-                    ) : (
-                      <>
-                        <Play className="h-3 w-3" />
-                        <span>Auto Flip</span>
-                      </>
-                    )}
-                  </button>
+                    {/* Center Book Spine Shadow */}
+                    <div
+                      className="pointer-events-none absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-deep-navy/15 via-slate-200/40 to-transparent"
+                      aria-hidden="true"
+                    />
+
+                    {/* Top Bookmark & Page Indicator */}
+                    <div className="flex items-center justify-between border-b border-slate-200 bg-platinum/80 pl-7 pr-5 py-3.5">
+                      <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-electric">
+                        <BookOpen className="h-4 w-4" />
+                        <span>Skills Book</span>
+                      </div>
+                      <span className="font-mono text-xs font-bold text-deep-navy">
+                        {String(currentPageIndex + 1).padStart(2, '0')} / {String(bookPages.length).padStart(2, '0')}
+                      </span>
+                    </div>
+
+                    {/* Animated Turning Page Content */}
+                    <div className="relative min-h-[300px] pl-7 pr-5 py-6 sm:pl-8 sm:pr-6">
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.div
+                          key={activePage.id}
+                          initial={{
+                            opacity: 0,
+                            rotateY: pageDirection > 0 ? 55 : -55,
+                          }}
+                          animate={{ opacity: 1, rotateY: 0 }}
+                          exit={{
+                            opacity: 0,
+                            rotateY: pageDirection > 0 ? -55 : 55,
+                          }}
+                          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                          style={{ transformOrigin: 'left center', transformStyle: 'preserve-3d' }}
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <span
+                              className="h-2.5 w-2.5 rounded-full shrink-0"
+                              style={{ backgroundColor: activePage.color }}
+                            />
+                            <span className="font-mono text-[11px] uppercase tracking-widest text-slate-500">
+                              Domain Skills
+                            </span>
+                          </div>
+
+                          <h3 className="mt-2 font-space text-xl sm:text-2xl font-bold text-deep-navy">
+                            {activePage.title}
+                          </h3>
+                          <p className="mt-1.5 text-xs font-mono text-slate-500">
+                            Click book to auto-turn pages · Click skill for details
+                          </p>
+
+                          <div className="mt-5 flex flex-wrap gap-2">
+                            {activePage.skills.map((skill) => (
+                              <motion.button
+                                key={skill}
+                                type="button"
+                                whileHover={{ scale: 1.05, y: -1 }}
+                                whileTap={{ scale: 0.96 }}
+                                onClick={(e) => handleSkillClick(e, skill, activePage.title)}
+                                className="group/chip inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-platinum px-3 py-1.5 font-mono text-xs font-medium text-deep-navy transition-colors hover:border-electric hover:bg-white hover:text-electric"
+                              >
+                                <span>{skill}</span>
+                                <ArrowUpRight className="h-3 w-3 opacity-50 group-hover/chip:opacity-100" />
+                              </motion.button>
+                            ))}
+                          </div>
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+
+                    {/* Book Controls Footer */}
+                    <div
+                      className="flex items-center justify-between border-t border-slate-200 bg-platinum/70 pl-7 pr-5 py-3"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAutoFlip(false);
+                            goToPage(currentPageIndex - 1, -1);
+                          }}
+                          aria-label="Previous skill page"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-deep-navy transition-colors hover:border-electric hover:text-electric"
+                        >
+                          <ChevronLeft className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAutoFlip(false);
+                            goToPage(currentPageIndex + 1, 1);
+                          }}
+                          aria-label="Next skill page"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-deep-navy transition-colors hover:border-electric hover:text-electric"
+                        >
+                          <ChevronRight className="h-4 w-4" />
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setAutoFlip((v) => !v)}
+                        className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
+                          autoFlip
+                            ? 'border-electric bg-electric text-white'
+                            : 'border-slate-200 bg-white text-deep-navy hover:border-electric hover:text-electric'
+                        }`}
+                      >
+                        {autoFlip ? (
+                          <>
+                            <Pause className="h-3 w-3" />
+                            <span>Auto Flipping</span>
+                          </>
+                        ) : (
+                          <>
+                            <Play className="h-3 w-3" />
+                            <span>Auto Flip</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

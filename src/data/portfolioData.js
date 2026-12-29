@@ -109,7 +109,7 @@ export const ABOUT_CONTENT = {
         'My primary technical interest focuses on machine learning, predictive analytics, deep learning, and intelligent systems.',
       relatedTech: ['Python', 'Scikit-learn', 'Pandas', 'NLP', 'Anomaly Detection'],
       relatedProject: 'PrescientIQ',
-      filterDomain: 'Artificial Intelligence & ML',
+      filterDomain: 'AI & ML',
     },
     {
       id: 'ds',
@@ -142,7 +142,7 @@ export const ABOUT_CONTENT = {
         'Containerizing applications, monitoring cloud metrics, and automating reproducible infrastructure with Infrastructure as Code.',
       relatedTech: ['AWS EC2', 'AWS S3', 'Docker', 'Terraform', 'Git'],
       relatedProject: 'HTGE Technologies DevOps Internship',
-      filterDomain: 'Cloud & DevOps',
+      filterDomain: 'All Projects',
     },
   ],
 };
@@ -340,12 +340,13 @@ export function getSkillPopupData(skillName, clusterTitle) {
 }
 
 export const DOMAIN_DESCRIPTIONS = {
-  'All Projects': 'Complete engineering showcase spanning AI/ML, analytics, full-stack systems, and developer tools.',
-  'Artificial Intelligence & ML': 'Machine learning pipelines, predictive intelligence, anomaly detection, and autonomous decision systems.',
+  'All Projects': 'Complete engineering showcase spanning AI, Deep Learning, AI & ML, Cybersecurity, Data Science, Full Stack, and Developer Tools.',
+  'AI & ML': 'Machine learning pipelines, predictive intelligence, anomaly detection, and autonomous decision systems.',
+  'Deep Learning': 'Neural architectures, representation learning, and intelligent inference workflows.',
+  'Cybersecurity': 'Role-based access control, security-focused architecture, and anomaly/risk monitoring.',
   'Data Science & Analytics': 'Exploratory data analysis, SQL querying, trend analytics, and business intelligence dashboards.',
   'Full Stack Development': 'End-to-end MERN and TypeScript web applications with role-based workflows and REST APIs.',
   'Developer Tools': 'Browser-based IDE architecture, code editing engines, and developer productivity tooling.',
-  'Cloud & DevOps': 'AWS infrastructure, Docker containerization, and Terraform Infrastructure as Code.',
 };
 
 export const PROJECT_DOMAINS = Object.keys(DOMAIN_DESCRIPTIONS);
@@ -388,7 +389,7 @@ export const FEATURED_PROJECTS = [
     repoName: 'prescientIQ',
     title: 'PrescientIQ – AI-Powered Predictive Management System',
     shortTitle: 'PrescientIQ',
-    domains: ['Artificial Intelligence & ML', 'Full Stack Development'],
+    domains: ['AI & ML', 'Deep Learning', 'Full Stack Development'],
     status: 'Completed',
     description:
       'An AI-powered management platform integrating four Python machine learning models to support predictive business intelligence and data-driven decision-making.',
@@ -460,7 +461,7 @@ export const FEATURED_PROJECTS = [
     repoName: 'Project-management-Application',
     title: 'WORK-FORGE – Project Management System',
     shortTitle: 'WORK-FORGE',
-    domains: ['Full Stack Development'],
+    domains: ['Full Stack Development', 'Cybersecurity'],
     status: 'Completed',
     description:
       'A role-based project and task management application developed during an internship to support team collaboration and structured task management.',
