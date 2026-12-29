@@ -1,119 +1,146 @@
 
 <div align="center">
 
-# 👋 Hi, I'm Abdul Malik B J
+# 🌐 PERSONAL PORTFOLIO
 
-### AI & ML Enthusiast | Aspiring AI Engineer | Developer
+### Abdul Malik B J | AI & ML Developer
 
-Building intelligent solutions. Turning ideas into reality.
+**A modern portfolio showcasing my skills, projects, experience, and journey in technology.**
 
-[![GitHub](https://img.shields.io/badge/GitHub-Malik4896-181717?style=for-the-badge&logo=github)](https://github.com/Malik4896)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](YOUR_LINKEDIN_URL)
-[![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:abdulmalikbj06@gmail.com)
+<br/>
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit%20Website-6366F1?style=for-the-badge&logo=vercel&logoColor=white)](YOUR_LIVE_PORTFOLIO_URL)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/Malik4896)
 
 </div>
 
 ---
 
-## 🚀 About Me
+## 📌 Overview
 
-I'm a final-year **B.Tech Artificial Intelligence and Data Science** student passionate about developing intelligent applications and solving real-world problems through technology.
+Welcome to my personal portfolio repository!
 
-- 🤖 Interested in Artificial Intelligence & Machine Learning.
-- 🧠 Exploring Deep Learning, Generative AI and LLMs.
-- 💻 Developing applications using Python and modern technologies.
-- 📊 Interested in Data Science and Analytics.
-- 🚀 Focused on building practical, real-world projects.
-- 🌱 Continuously learning and growing as a developer.
+This portfolio represents my technical journey, showcasing my development skills, academic background, professional experience, and projects.
 
----
+The website is designed with a clean, modern, responsive interface to provide visitors with an overview of my capabilities and work.
+
+## ✨ Key Features
+
+- 🎨 Modern and professional UI/UX design
+- 📱 Fully responsive across desktop, tablet, and mobile
+- 👨‍💻 Personal introduction and professional summary
+- 🛠️ Technical skills and technology stack
+- 🚀 Featured projects with descriptions
+- 💼 Internship and professional experience
+- 🎓 Educational background
+- 📬 Contact section for professional connections
+- 🔗 Social media and GitHub integration
 
 ## 🛠️ Tech Stack
 
+| Category | Technologies |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Frameworks | React.js |
+| Programming | Python, C++, Java |
+| Styling | CSS, Responsive Design |
+| Tools | Git, GitHub, VS Code |
+| Deployment | Vercel |
+
+## 📂 Project Structure
+
+```text
+Portfolio/
+│
+├── public/
+│   └── assets/
+│
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── assets/
+│   ├── styles/
+│   └── App.jsx
+│
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+*Update this structure to match your actual repository.*
+
+## 🚀 Featured Projects
+
+### 1. PrescientIQ
+An intelligent application focused on AI-powered solutions and data processing.
+
+### 2. WORK-FORGE
+A MERN-stack project management application for managing projects, teams, tasks, and workflows.
+
+### 3. Customer Shopping Analysis
+A data analytics project focused on customer behavior and shopping patterns.
+
+### 4. Autonomous Vehicles & Robotics
+Exploring autonomous technologies, robotics, and intelligent systems.
+
+## 💻 Run Locally
+
+Clone the repository:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+Navigate to the project directory:
+
+```bash
+cd Portfolio
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## 🌍 Deployment
+
+This portfolio can be deployed using **Vercel**.
+
+1. Connect your GitHub repository to Vercel.
+2. Configure the project framework.
+3. Set the required build command.
+4. Deploy your application.
+5. Add your live portfolio URL.
+
+## 👨‍🎓 About Me
+
+I'm Abdul Malik B J, a final-year B.Tech Artificial Intelligence and Data Science student passionate about AI, Machine Learning, and Software Development.
+
+My goal is to develop innovative applications, solve real-world problems, and continuously grow as an AI Engineer.
+
+## 📬 Contact
+
+- **GitHub:** https://github.com/Malik4896
+- **Email:** abdulmalikbj06@gmail.com
+- **LinkedIn:** YOUR_LINKEDIN_URL
+- **Portfolio:** YOUR_LIVE_PORTFOLIO_URL
+
+---
+
 <div align="center">
 
-### Programming Languages
-<img src="https://skillicons.dev/icons?i=python,cpp,cs,java,dart,html,css,js" />
+### ⭐ Thank You for Visiting!
 
-### Frameworks & Development
-<img src="https://skillicons.dev/icons?i=react,nodejs,express,flutter,dotnet" />
-
-### Database & Cloud
-<img src="https://skillicons.dev/icons?i=mongodb,mysql,aws,docker,terraform" />
-
-### Tools
-<img src="https://skillicons.dev/icons?i=git,github,vscode,postman" />
-
-</div>
-
----
-
-## 💡 Featured Projects
-
-| Project | Description | Technologies |
-|---|---|---|
-| 🧠 PrescientIQ | AI-powered intelligent application | AI/ML, Python |
-| ⚡ WORK-FORGE | Project and task management system | MERN Stack |
-| 📊 Customer Shopping Analysis | Customer behavior and shopping insights | Python, Data Analytics |
-| 🤖 Autonomous Vehicles & Robotics | Exploring autonomous systems and robotics | AI, Robotics |
-
----
-
-## 💼 Experience
-
-**DevOps Intern — HTGE Technologies Pvt. Ltd.**
-- Worked with AWS cloud services.
-- Explored Docker containerization.
-- Practiced Infrastructure as Code using Terraform.
-
-**Virtual Intern — AdroIT Technologies Innovative Solutions Pvt. Ltd.**
-- Worked on a Project Management Application.
-- Explored full-stack development and project workflows.
-
----
-
-## 📊 GitHub Analytics
-
-<div align="center">
-
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=Malik4896&show_icons=true&theme=tokyonight&hide_border=true" />
-
-<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Malik4896&layout=compact&theme=tokyonight&hide_border=true" />
-
-<img width="95%" src="https://github-readme-streak-stats.herokuapp.com/?user=Malik4896&theme=tokyonight&hide_border=true" />
-
-</div>
-
----
-
-## 🐍 Contribution Activity
-
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/Platane/snk/output/github-contribution-grid-snake-dark.svg" alt="GitHub Contribution Snake" />
-
-</div>
-
----
-
-## 🌐 Let's Connect
-
-<div align="center">
-
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github)](https://github.com/Malik4896)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin)](YOUR_LINKEDIN_URL)
-[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:abdulmalikbj06@gmail.com)
-
-</div>
-
----
-
-<div align="center">
-
-### 💭 My Philosophy
-
-**"Dream Big | Build Smart | Stay Consistent | Never Stop Learning"**
-
-⭐ Thanks for visiting my GitHub portfolio!
+**Building Today. Innovating Tomorrow.**
 
 </div>
