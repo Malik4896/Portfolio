@@ -341,6 +341,15 @@ export default function GlobalPopup({ popup, onClose, onOpenResume, onJumpToSect
 
               {popup.type === 'project' && (
                 <div className="space-y-6">
+                  {popup.data.image && (
+                    <div className="overflow-hidden rounded-xl border border-white/10 bg-midnight">
+                      <img
+                        src={popup.data.image}
+                        alt={popup.data.title}
+                        className="w-full max-h-72 object-cover object-top"
+                      />
+                    </div>
+                  )}
                   <div>
                     <div className="flex flex-wrap gap-2">
                       {popup.data.domains?.map((d) => (

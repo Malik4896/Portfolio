@@ -17,7 +17,7 @@ export const PERSONAL_INFO = {
   githubUsername: 'Malik4896',
   githubUrl: 'https://github.com/Malik4896',
   linkedinUrl: 'https://www.linkedin.com/in/abdul-malik-b-j-1215462ba/',
-  portraitPath: '/profile.jpg',
+  portraitPath: '/profile.png',
   resumePdfPath: '/Abdul_Malik_BJ_Resume.pdf',
   resumeDownloadName: 'Abdul_Malik_BJ_Resume.pdf',
 };
@@ -36,21 +36,23 @@ export const HERO_METRICS = [
       'Current CGPA: 8.20 / 10 (up to sixth semester)',
       'Duration: 2023 – 2027 (Final Year)',
       'Class XII (2022): 77.5% — Tamil Nadu State Board',
+      'Class X (2020): All Pass — Tamil Nadu State Board',
     ],
     targetSection: 'education',
   },
   {
     id: 'internships',
-    value: '02',
-    numericTarget: 2,
+    value: '03',
+    numericTarget: 3,
     decimals: 0,
     padZero: true,
     label: 'Industry Internships',
-    popupTitle: 'Industry Experience — 02 Internships',
-    popupSubtitle: 'DevOps & Full Stack Engineering',
+    popupTitle: 'Industry Experience — 03 Internships',
+    popupSubtitle: 'DevOps, Full Stack & Data Science',
     details: [
       'HTGE Technologies Pvt. Ltd. — DevOps Intern (July 2025 – August 2025): AWS cloud monitoring, Docker containerization, and Terraform IaC.',
       'AdroIT Technologies Innovative Solutions Pvt. Ltd. — Virtual Intern, Full Stack Development (Dec 2025 – Feb 2026): Built WORK-FORGE with React.js, Node.js, Express.js, and Tailwind CSS.',
+      'Altsence — Data Science Intern (June 2026 – July 2026, 1 month): Data preprocessing, exploratory data analysis, and predictive modeling in Python.',
     ],
     targetSection: 'experience',
   },
@@ -237,7 +239,7 @@ export const SKILL_DETAILS = {
       'Data analysis',
     ],
     relatedLibraries: ['Pandas', 'Scikit-learn'],
-    relatedProject: 'PrescientIQ, AI Agent Usage Analytics (2023–2025), Autonomous Vehicles & Robotics',
+    relatedProject: 'PrescientIQ, AI Agent Usage Analytics (2023–2025), Customer Behavior Dashboard',
   },
   Docker: {
     category: 'Cloud & DevOps',
@@ -338,13 +340,12 @@ export function getSkillPopupData(skillName, clusterTitle) {
 }
 
 export const DOMAIN_DESCRIPTIONS = {
-  'All Projects': 'Complete engineering showcase spanning AI/ML, analytics, full-stack systems, developer tools, and robotics.',
+  'All Projects': 'Complete engineering showcase spanning AI/ML, analytics, full-stack systems, and developer tools.',
   'Artificial Intelligence & ML': 'Machine learning pipelines, predictive intelligence, anomaly detection, and autonomous decision systems.',
   'Data Science & Analytics': 'Exploratory data analysis, SQL querying, trend analytics, and business intelligence dashboards.',
   'Full Stack Development': 'End-to-end MERN and TypeScript web applications with role-based workflows and REST APIs.',
   'Developer Tools': 'Browser-based IDE architecture, code editing engines, and developer productivity tooling.',
   'Cloud & DevOps': 'AWS infrastructure, Docker containerization, and Terraform Infrastructure as Code.',
-  'Autonomous Vehicles & Robotics': 'Sensor perception, computer vision, path planning, and autonomous mobility concepts.',
 };
 
 export const PROJECT_DOMAINS = Object.keys(DOMAIN_DESCRIPTIONS);
@@ -420,6 +421,7 @@ export const FEATURED_PROJECTS = [
       'Structured as a decoupled full-stack system where the Node.js/Express.js backend orchestrates REST endpoints and MongoDB records while Python ML pipelines preprocess historical operational metrics and return structured predictive insights.',
     githubUrl: 'https://github.com/Malik4896/prescientIQ',
     liveDemoUrl: null,
+    image: '/projects/prescientiq.png',
   },
   {
     id: 'c2x',
@@ -450,6 +452,7 @@ export const FEATURED_PROJECTS = [
       'Uses strongly typed TypeScript interfaces to manage open editor buffers, active tab focus, file tree state, and Monaco language-service configurations without blocking UI responsiveness.',
     githubUrl: null,
     liveDemoUrl: null,
+    image: '/projects/c2x.jpg',
   },
   {
     id: 'work-forge',
@@ -480,38 +483,11 @@ export const FEATURED_PROJECTS = [
       'Built RESTful Express.js APIs backed by MongoDB schemas for users, roles, projects, and tasks, paired with a responsive React.js + Tailwind CSS interface for instant status updates.',
     githubUrl: 'https://github.com/Malik4896/Project-management-Application',
     liveDemoUrl: null,
-  },
-  {
-    id: 'autonomous-vehicles-robotics',
-    number: '04',
-    repoName: 'Autonomous-vehicles-and-Robotics',
-    title: 'Autonomous Vehicles & Robotics',
-    shortTitle: 'Autonomous Vehicles & Robotics',
-    domains: ['Autonomous Vehicles & Robotics', 'Artificial Intelligence & ML'],
-    status: 'Active Research',
-    description:
-      'An AI and robotics engineering repository exploring autonomous vehicle perception, computer vision, path planning, obstacle detection, and intelligent decision-making.',
-    overview:
-      'Autonomous Vehicles and Robotics investigates how autonomous machines perceive their environment through sensors, process visual data, plan safe trajectories, and act with minimal human intervention.',
-    problemStatement:
-      'Autonomous mobility requires tightly coupled perception, decision-making, and control loops capable of interpreting dynamic environments reliably.',
-    proposedSolution:
-      'Organized a modular Python-based exploration of sensor perception, computer vision (object and lane detection), path planning, and AI-driven control architectures.',
-    features: [
-      'Environment perception & sensor concepts',
-      'Object & lane detection exploration',
-      'Autonomous path planning & obstacle avoidance',
-      'AI-based decision-making pipeline',
-    ],
-    techStack: ['Python', 'Computer Vision', 'Machine Learning', 'Robotics'],
-    implementationDetails:
-      'Follows a closed-loop autonomous architecture (Environment → Sensors → Perception → AI Decision Making → Path Planning → Control System) documented in Python.',
-    githubUrl: 'https://github.com/Malik4896/Autonomous-vehicles-and-Robotics',
-    liveDemoUrl: null,
+    image: '/projects/work-forge.jpg',
   },
   {
     id: 'ai-agent-usage-analytics',
-    number: '05',
+    number: '04',
     repoName: 'AI-Agent-Usage-Analytics-2023-2025',
     title: 'AI Agent Usage Analytics (2023–2025)',
     shortTitle: 'AI Agent Usage Analytics',
@@ -536,13 +512,54 @@ export const FEATURED_PROJECTS = [
       'Data is cleaned and explored in Jupyter Notebook using Python, queried relationally via MySQL for cross-segment aggregations, and visualized in Power BI.',
     githubUrl: 'https://github.com/Malik4896/AI-Agent-Usage-Analytics-2023-2025',
     liveDemoUrl: null,
+    image: '/projects/ai-agent-dashboard.jpg',
+  },
+  {
+    id: 'customer-behavior-analysis',
+    number: '05',
+    repoName: 'Customer-shopping-analysis',
+    title: 'Customer Behavior Dashboard – Shopping Analysis',
+    shortTitle: 'Customer Behavior Dashboard',
+    domains: ['Data Science & Analytics'],
+    status: 'Completed',
+    description:
+      'A data analytics project showcasing Python, SQL, interactive dashboarding, and business insights from customer transaction data across 3.9K customers.',
+    overview:
+      'Customer Behavior Dashboard analyzes customer shopping transactions to uncover subscription trends, category revenue, sales distribution, shipping preferences, and age-group purchasing behavior.',
+    problemStatement:
+      'Retail teams need unified visibility into how customer demographics, subscription status, and shipping preferences drive revenue and review ratings.',
+    proposedSolution:
+      'Built an end-to-end analytics workflow combining Python data preparation, SQL querying, and an interactive Power BI dashboard tracking KPIs such as customer count (3.9K), average rating (3.75), and average purchase amount ($59.76).',
+    features: [
+      'Subscription status & gender segmentation',
+      'Revenue & sales by product category',
+      'Age group purchasing trend analysis',
+      'Shipping type preference breakdown',
+    ],
+    techStack: ['Python', 'SQL', 'Power BI', 'Jupyter Notebook', 'Pandas'],
+    implementationDetails:
+      'Processed raw customer transaction records in Python and Jupyter Notebook, structured aggregations via SQL, and built an interactive Power BI dashboard with dynamic slicers.',
+    githubUrl: 'https://github.com/Malik4896/Customer-shopping-analysis',
+    liveDemoUrl: null,
+    image: '/projects/customer-behavior.jpg',
   },
 ];
 
 export const EDUCATION_DATA = [
   {
-    id: 'higher-secondary',
+    id: 'secondary',
     milestone: 'Milestone 01',
+    period: '2020',
+    degree: 'Secondary School Leaving Certificate — Class X (10th Std)',
+    field: 'Tamil Nadu State Board',
+    institution: 'The Seetha Kingston House Matric. Hr. Sec. School',
+    affiliation: 'Tamil Nadu State Board',
+    score: 'Result: All Pass',
+    status: 'Completed',
+  },
+  {
+    id: 'higher-secondary',
+    milestone: 'Milestone 02',
     period: '2022',
     degree: 'Higher Secondary Certificate — Class XII',
     field: 'Tamil Nadu State Board',
@@ -553,7 +570,7 @@ export const EDUCATION_DATA = [
   },
   {
     id: 'btech',
-    milestone: 'Milestone 02',
+    milestone: 'Milestone 03',
     period: '2023–2027',
     degree: 'Bachelor of Technology',
     field: 'Artificial Intelligence & Data Science',
@@ -600,6 +617,22 @@ export const EXPERIENCE_DATA = [
     technologies: ['React.js', 'Node.js', 'Express.js', 'Tailwind CSS'],
     relevantProject: 'WORK-FORGE – Project Management System',
     skillsDeveloped: ['Role-Based Access Control', 'REST API Design', 'React + Tailwind UI'],
+  },
+  {
+    id: 'altsence',
+    index: '03',
+    company: 'Altsence',
+    role: 'Data Science Intern',
+    duration: 'June 2026 – July 2026 (1 month)',
+    visualType: 'datascience',
+    responsibilities: [
+      'Performed data cleaning, preprocessing, and exploratory data analysis on real-world datasets.',
+      'Built and evaluated machine learning and predictive analytics models using Python.',
+      'Visualized key insights and trends to support data-driven decision-making.',
+    ],
+    technologies: ['Python', 'Pandas', 'Scikit-learn', 'Data Analysis'],
+    relevantProject: 'Data Science & Predictive Analytics Workflows',
+    skillsDeveloped: ['Data Preprocessing', 'Exploratory Data Analysis', 'ML Modeling'],
   },
 ];
 

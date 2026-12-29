@@ -97,18 +97,14 @@ export default function Hero({ onOpenResume, onOpenPopup, onJumpToSection }) {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Side — Creative Typography */}
           <div className="lg:col-span-7 flex flex-col items-start">
-            {/* Availability Indicator */}
-            <motion.div
+            <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4 py-1.5 shadow-2xs"
+              className="font-mono text-sm sm:text-base font-semibold uppercase tracking-[0.2em] text-deep-navy"
             >
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
-              <span className="font-mono text-[11px] sm:text-xs font-medium tracking-widest text-deep-navy">
-                {PERSONAL_INFO.availability}
-              </span>
-            </motion.div>
+              Code By
+            </motion.p>
 
             {/* Interactive Main Heading */}
             <motion.button
@@ -249,12 +245,12 @@ export default function Hero({ onOpenResume, onOpenPopup, onJumpToSection }) {
               }}
               transition={{ type: 'spring', stiffness: 120, damping: 20 }}
               style={{ transformStyle: 'preserve-3d' }}
-              className="relative z-10 w-full max-w-[460px] flex items-end justify-center"
+              className="relative z-10 w-full max-w-[260px] sm:max-w-[300px] flex items-end justify-center"
             >
               <img
                 src={PERSONAL_INFO.portraitPath}
-                alt="Abdul Malik B J — AI/ML Engineer in black formal suit and white shirt"
-                className="w-full h-auto max-h-[560px] lg:max-h-[650px] object-contain mix-blend-multiply select-none"
+                alt="Abdul Malik B J — AI/ML Engineer"
+                className="w-full h-auto max-h-[320px] lg:max-h-[360px] rounded-2xl object-contain select-none"
               />
             </motion.div>
           </div>

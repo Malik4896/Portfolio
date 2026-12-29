@@ -2,16 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowUpRight,
-  ExternalLink,
-  Search,
-  Terminal,
-  Star,
-  GitFork,
-  Loader2,
-  AlertCircle,
-  CheckCircle2,
   Clock,
-  Layers,
 } from 'lucide-react';
 import { GitHubIcon } from './BrandIcons';
 import {
@@ -19,7 +10,6 @@ import {
   PROJECT_DOMAINS,
   DOMAIN_DESCRIPTIONS,
   PRESCIENTIQ_MODELS,
-  PERSONAL_INFO,
 } from '../data/portfolioData';
 import { fetchGitHubPortfolioData } from '../services/githubService';
 
@@ -28,29 +18,16 @@ export default function Projects({
   selectedDomain,
   onSelectDomain,
 }) {
-  const [repoSearch, setRepoSearch] = useState('');
   const [repos, setRepos] = useState([]);
-  const [profileStats, setProfileStats] = useState(null);
-  const [loadingRepos, setLoadingRepos] = useState(true);
-  const [repoError, setRepoError] = useState(null);
 
   useEffect(() => {
     let mounted = true;
-    setLoadingRepos(true);
     fetchGitHubPortfolioData()
-      .then(({ repos: fetched, profileStats: stats }) => {
+      .then(({ repos: fetched }) => {
         if (!mounted) return;
         setRepos(fetched);
-        setProfileStats(stats);
-        setRepoError(null);
       })
-      .catch(() => {
-        if (!mounted) return;
-        setRepoError('GitHub API unavailable. Displaying verified local project data.');
-      })
-      .finally(() => {
-        if (mounted) setLoadingRepos(false);
-      });
+      .catch(() => {});
     return () => {
       mounted = false;
     };
@@ -81,37 +58,6 @@ export default function Projects({
     if (selectedDomain === 'All Projects') return enrichedFeatured;
     return enrichedFeatured.filter((p) => p.domains.includes(selectedDomain));
   }, [selectedDomain, enrichedFeatured]);
-
-  const featuredRepoNames = useMemo(
-    () =>
-      new Set(
-        FEATURED_PROJECTS.map((p) => p.repoName?.toLowerCase()).filter(Boolean)
-      ),
-    []
-  );
-
-  const filteredRepos = useMemo(() => {
-    return repos
-      .filter((r) => !featuredRepoNames.has(r.name.toLowerCase()))
-      .filter((r) => {
-        if (selectedDomain !== 'All Projects' && !r.domains.includes(selectedDomain)) {
-          return false;
-        }
-        if (!repoSearch.trim()) return true;
-        const q = repoSearch.toLowerCase();
-        return (
-          r.name.toLowerCase().includes(q) ||
-          (r.description && r.description.toLowerCase().includes(q)) ||
-          (r.language && r.language.toLowerCase().includes(q)) ||
-          r.domains.some((d) => d.toLowerCase().includes(q))
-        );
-      });
-  }, [repos, featuredRepoNames, selectedDomain, repoSearch]);
-
-  const uniqueLanguages = useMemo(() => {
-    const langs = new Set(repos.map((r) => r.language).filter(Boolean));
-    return Array.from(langs);
-  }, [repos]);
 
   const openProjectPopup = (project) => {
     onOpenPopup({
@@ -246,7 +192,17 @@ export default function Projects({
                     </span>
                   </div>
 
-                  <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {prescient.image && (
+                    <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-deep-navy">
+                      <img
+                        src={prescient.image}
+                        alt={prescient.title}
+                        className="w-full h-44 sm:h-52 object-cover object-top"
+                      />
+                    </div>
+                  )}
+
+                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {PRESCIENTIQ_MODELS.map((model) => (
                       <button
                         key={model.id}
@@ -307,43 +263,15 @@ export default function Projects({
                 </button>
                 <p className="mt-2.5 text-sm text-silver leading-relaxed">{c2x.description}</p>
 
-                {/* Dimensional Code Editor Composition */}
-                <div className="mt-6 rounded-2xl border border-white/10 bg-midnight p-4 font-mono text-xs">
-                  <div className="flex items-center gap-2 border-b border-white/10 pb-2.5 text-[11px] text-silver">
-                    <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
-                    <span className="ml-2 text-cyan">c2x-workspace.ts</span>
+                {c2x.image && (
+                  <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-midnight">
+                    <img
+                      src={c2x.image}
+                      alt={c2x.title}
+                      className="w-full h-48 object-cover object-top"
+                    />
                   </div>
-                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px]">
-                    <div className="space-y-1.5">
-                      <span className="text-emerald-400 block uppercase tracking-wider text-[10px]">
-                        Implemented
-                      </span>
-                      <p className="text-platinum flex items-center gap-1.5">
-                        <CheckCircle2 className="h-3 w-3 text-emerald-400 shrink-0" />
-                        Monaco code editor
-                      </p>
-                      <p className="text-platinum flex items-center gap-1.5">
-                        <CheckCircle2 className="h-3 w-3 text-emerald-400 shrink-0" />
-                        Syntax highlighting &amp; tabs
-                      </p>
-                    </div>
-                    <div className="space-y-1.5">
-                      <span className="text-amber-300 block uppercase tracking-wider text-[10px]">
-                        In Development
-                      </span>
-                      <p className="text-silver flex items-center gap-1.5">
-                        <Clock className="h-3 w-3 text-amber-300 shrink-0" />
-                        Workspace management
-                      </p>
-                      <p className="text-silver flex items-center gap-1.5">
-                        <Clock className="h-3 w-3 text-amber-300 shrink-0" />
-                        Developer productivity tools
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                )}
               </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
@@ -399,20 +327,15 @@ export default function Projects({
                   {workforge.description}
                 </p>
 
-                {/* Layered Role & Workflow Architecture */}
-                <div className="mt-6 space-y-2.5 rounded-2xl border border-white/10 bg-midnight p-4">
-                  <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs">
-                    <span className="text-cyan flex items-center gap-2">
-                      <Layers className="h-3.5 w-3.5" />
-                      Role-Based Access Control
-                    </span>
-                    <span className="text-silver">5+ Roles</span>
+                {workforge.image && (
+                  <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-midnight">
+                    <img
+                      src={workforge.image}
+                      alt={workforge.title}
+                      className="w-full h-48 object-cover object-top"
+                    />
                   </div>
-                  <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs">
-                    <span className="text-platinum">Real-Time CRUD Workflows</span>
-                    <span className="text-electric">MERN Stack</span>
-                  </div>
-                </div>
+                )}
               </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
@@ -467,7 +390,7 @@ export default function Projects({
               </p>
             </div>
             <span className="font-mono text-xs text-cyan shrink-0">
-              Showing {filteredDomainProjects.length} Featured · {filteredRepos.length} Additional Repos
+              Showing {filteredDomainProjects.length} Projects
             </span>
           </div>
 
@@ -516,6 +439,15 @@ export default function Projects({
                   className="flex flex-col justify-between rounded-2xl border border-white/10 bg-deep-navy/60 p-6 hover:border-electric/50 transition-colors"
                 >
                   <div>
+                    {proj.image && (
+                      <div className="mb-4 overflow-hidden rounded-xl border border-white/10 bg-midnight">
+                        <img
+                          src={proj.image}
+                          alt={proj.title}
+                          className="w-full h-40 object-cover object-top"
+                        />
+                      </div>
+                    )}
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-xs text-cyan">#{proj.number}</span>
                       <span className="font-mono text-[11px] text-silver">{proj.status}</span>
@@ -566,159 +498,6 @@ export default function Projects({
               ))}
             </AnimatePresence>
           </motion.div>
-        </div>
-
-        {/* INTERACTIVE GITHUB REPOSITORY EXPLORER (Developer Terminal Style) */}
-        <div className="mt-16 rounded-3xl border border-white/15 bg-[#05070C] overflow-hidden shadow-2xl">
-          {/* Terminal Top Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-deep-navy/80 px-5 py-4 sm:px-7">
-            <div className="flex items-center gap-3">
-              <Terminal className="h-4 w-4 text-cyan" />
-              <span className="font-mono text-xs sm:text-sm font-semibold text-white">
-                github-explorer // @Malik4896
-              </span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              {!loadingRepos && !repoError && (
-                <span className="rounded-lg border border-white/10 bg-midnight px-3 py-1 font-mono text-[11px] text-cyan">
-                  {profileStats?.publicRepos ?? repos.length} Public Repos ·{' '}
-                  {uniqueLanguages.length} Languages
-                </span>
-              )}
-              <a
-                href={PERSONAL_INFO.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-white hover:bg-electric transition-colors"
-              >
-                <GitHubIcon className="h-3.5 w-3.5" />
-                <span>View GitHub Profile</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Search & Content */}
-          <div className="p-5 sm:p-7">
-            <div className="relative max-w-md">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-silver" />
-              <input
-                type="text"
-                value={repoSearch}
-                onChange={(e) => setRepoSearch(e.target.value)}
-                placeholder="Filter repositories by name, language, or domain..."
-                aria-label="Search GitHub repositories"
-                className="w-full rounded-xl border border-white/10 bg-deep-navy/60 py-2.5 pl-10 pr-4 font-mono text-xs text-white placeholder:text-silver/60 focus:border-electric focus:outline-none"
-              />
-            </div>
-
-            {loadingRepos ? (
-              <div className="mt-6 flex items-center gap-2 font-mono text-xs text-silver">
-                <Loader2 className="h-4 w-4 animate-spin text-cyan" />
-                <span>Fetching repositories from api.github.com/users/Malik4896/repos...</span>
-              </div>
-            ) : repoError ? (
-              <div className="mt-6 flex items-center gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 font-mono text-xs text-amber-200">
-                <AlertCircle className="h-4 w-4 shrink-0" />
-                <span>{repoError}</span>
-              </div>
-            ) : filteredRepos.length === 0 ? (
-              <p className="mt-6 font-mono text-xs text-silver">
-                No additional repositories match the current filter.
-              </p>
-            ) : (
-              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-                {filteredRepos.map((repo) => (
-                  <div
-                    key={repo.id}
-                    className="flex flex-col justify-between rounded-2xl border border-white/10 bg-deep-navy/40 p-5 hover:border-cyan/40 transition-colors"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onOpenPopup({
-                              type: 'repo',
-                              eyebrow: 'GitHub Repository',
-                              data: repo,
-                            })
-                          }
-                          className="text-left font-space text-base font-bold text-white hover:text-cyan transition-colors"
-                        >
-                          {repo.name}
-                        </button>
-                        <div className="flex items-center gap-3 font-mono text-xs text-silver shrink-0">
-                          <span className="inline-flex items-center gap-1">
-                            <Star className="h-3.5 w-3.5" />
-                            {repo.stars}
-                          </span>
-                          <span className="inline-flex items-center gap-1">
-                            <GitFork className="h-3.5 w-3.5" />
-                            {repo.forks}
-                          </span>
-                        </div>
-                      </div>
-                      <p className="mt-2 text-xs sm:text-sm text-silver leading-relaxed">
-                        {repo.description}
-                      </p>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {repo.language && (
-                          <span className="rounded bg-electric/15 px-2 py-0.5 font-mono text-[11px] text-cyan">
-                            {repo.language}
-                          </span>
-                        )}
-                        {repo.domains.map((d) => (
-                          <span
-                            key={d}
-                            className="rounded border border-white/10 bg-midnight px-2 py-0.5 font-mono text-[11px] text-silver"
-                          >
-                            {d}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-white/10 pt-3 font-mono text-xs">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOpenPopup({
-                            type: 'repo',
-                            eyebrow: 'GitHub Repository',
-                            data: repo,
-                          })
-                        }
-                        className="text-cyan hover:underline"
-                      >
-                        Inspect Details
-                      </button>
-                      <a
-                        href={repo.htmlUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-silver hover:text-white"
-                      >
-                        <GitHubIcon className="h-3.5 w-3.5" />
-                        <span>Source</span>
-                      </a>
-                      {repo.homepage && (
-                        <a
-                          href={repo.homepage}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-emerald-400 hover:underline"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                          <span>Live</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
         </div>
       </div>
     </section>

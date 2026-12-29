@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Cloud, Container, Server, Layers, ShieldCheck, Workflow } from 'lucide-react';
+import { ArrowUpRight, Cloud, Container, Server, Layers, ShieldCheck, Workflow, BarChart3, Database, BrainCircuit } from 'lucide-react';
 import { EXPERIENCE_DATA } from '../data/portfolioData';
 
 function CloudVisual() {
@@ -56,6 +56,33 @@ function ArchitectureVisual() {
           Access &amp; Workflows
         </span>
         <span className="text-silver">Role-Based Access</span>
+      </div>
+    </div>
+  );
+}
+
+function DataScienceVisual() {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-midnight/90 p-5 sm:p-6">
+      <p className="font-mono text-[11px] uppercase tracking-widest text-cyan mb-4">
+        Data Science &amp; Analytics Pipeline
+      </p>
+      <div className="grid grid-cols-3 gap-3 text-center font-mono text-xs">
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+          <Database className="mx-auto h-5 w-5 text-electric" />
+          <span className="mt-2 block text-white font-semibold">Preprocessing</span>
+          <span className="text-[10px] text-silver">Python · Pandas</span>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+          <BrainCircuit className="mx-auto h-5 w-5 text-cyan" />
+          <span className="mt-2 block text-white font-semibold">ML Models</span>
+          <span className="text-[10px] text-silver">Scikit-learn</span>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+          <BarChart3 className="mx-auto h-5 w-5 text-electric" />
+          <span className="mt-2 block text-white font-semibold">Insights</span>
+          <span className="text-[10px] text-silver">EDA · Analytics</span>
+        </div>
       </div>
     </div>
   );
@@ -147,7 +174,13 @@ export default function Experience({ onOpenPopup }) {
 
                 {/* Right Unique Composition per Internship */}
                 <div className="lg:col-span-5">
-                  {exp.visualType === 'cloud' ? <CloudVisual /> : <ArchitectureVisual />}
+                  {exp.visualType === 'cloud' ? (
+                    <CloudVisual />
+                  ) : exp.visualType === 'datascience' ? (
+                    <DataScienceVisual />
+                  ) : (
+                    <ArchitectureVisual />
+                  )}
                 </div>
               </div>
             </motion.article>
