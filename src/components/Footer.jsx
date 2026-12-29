@@ -64,10 +64,6 @@ export default function Footer({ onOpenResume, onJumpToSection }) {
             </button>
           </div>
         </motion.div>
-
-        <div className="mt-10 border-t border-white/10 pt-6 font-mono text-xs text-silver/70">
-          Copyright &copy; 2026 {PERSONAL_INFO.name}. All rights reserved.
-        </div>
       </div>
     </footer>
   );
