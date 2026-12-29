@@ -102,8 +102,11 @@ export default function Experience({ onOpenPopup }) {
           transition={{ duration: 0.5 }}
           className="max-w-3xl"
         >
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan">
-            05 // Professional Pathway
+          <p className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan">
+            <span className="inline-flex items-center justify-center rounded-md bg-electric/20 px-2 py-0.5 font-space text-sm font-extrabold tracking-normal text-cyan">
+              05
+            </span>
+            <span>Professional Pathway</span>
           </p>
           <h2 className="mt-3 font-space text-section-clamp font-bold tracking-tight text-white">
             Experience Beyond the Classroom.
@@ -124,8 +127,11 @@ export default function Experience({ onOpenPopup }) {
                 {/* Left Info */}
                 <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="font-mono text-xs font-semibold text-cyan">
-                      EXPERIENCE // {exp.index}
+                    <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-cyan">
+                      <span className="inline-flex items-center justify-center rounded-md bg-electric/20 px-2 py-0.5 font-space text-sm font-extrabold text-cyan">
+                        {exp.index}
+                      </span>
+                      <span>EXPERIENCE</span>
                     </span>
                     <span className="font-mono text-xs text-silver">{exp.duration}</span>
                   </div>
@@ -135,7 +141,7 @@ export default function Experience({ onOpenPopup }) {
                     onClick={() =>
                       onOpenPopup({
                         type: 'experience',
-                        eyebrow: `Internship // ${exp.index}`,
+                        eyebrow: `Internship ${exp.index}`,
                         data: exp,
                       })
                     }

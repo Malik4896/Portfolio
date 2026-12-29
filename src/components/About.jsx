@@ -36,8 +36,11 @@ export default function About({ onOpenPopup }) {
             transition={{ duration: 0.55 }}
             className="lg:col-span-6"
           >
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan">
-              01 // Personal Identity
+            <p className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan">
+              <span className="inline-flex items-center justify-center rounded-md bg-electric/20 px-2 py-0.5 font-space text-sm font-extrabold tracking-normal text-cyan">
+                01
+              </span>
+              <span>Personal Identity</span>
             </p>
             <h2 className="mt-3 font-space text-section-clamp font-bold tracking-tight text-white">
               {ABOUT_CONTENT.heading}

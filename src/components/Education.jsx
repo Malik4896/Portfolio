@@ -46,8 +46,11 @@ export default function Education({ onOpenPopup }) {
           transition={{ duration: 0.5 }}
           className="max-w-3xl"
         >
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-electric">
-            04 // Academic Pathway
+          <p className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-electric">
+            <span className="inline-flex items-center justify-center rounded-md bg-electric/10 px-2 py-0.5 font-space text-sm font-extrabold tracking-normal text-electric">
+              04
+            </span>
+            <span>Academic Pathway</span>
           </p>
           <h2 className="mt-3 font-space text-section-clamp font-bold tracking-tight text-deep-navy">
             The Foundation of My Journey.

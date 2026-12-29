@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect, Suspense, lazy } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { Sparkles, ArrowUpRight, Wrench } from 'lucide-react';
+import React, { useState, useRef, useEffect, Suspense, lazy, useMemo } from 'react';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { Sparkles, ArrowUpRight, BookOpen, ChevronLeft, ChevronRight, Play, Pause } from 'lucide-react';
 import {
   SKILL_CLUSTERS,
   DEV_TOOLS_SKILLS,
@@ -14,6 +14,29 @@ export default function Skills({ onOpenPopup }) {
   const inView = useInView(sectionRef, { margin: '100px' });
   const [selectedClusterId, setSelectedClusterId] = useState(SKILL_CLUSTERS[0].id);
   const [webglSupported, setWebglSupported] = useState(true);
+  const [pageDirection, setPageDirection] = useState(1);
+  const [autoFlip, setAutoFlip] = useState(false);
+
+  const bookPages = useMemo(
+    () => [
+      ...SKILL_CLUSTERS,
+      {
+        id: 'dev-tools',
+        title: 'Development Tools & CS Fundamentals',
+        shortTitle: 'Dev Tools',
+        color: '#3B82F6',
+        skills: DEV_TOOLS_SKILLS,
+      },
+    ],
+    []
+  );
+
+  const currentPageIndex = useMemo(() => {
+    const idx = bookPages.findIndex((p) => p.id === selectedClusterId);
+    return idx >= 0 ? idx : 0;
+  }, [bookPages, selectedClusterId]);
+
+  const activePage = bookPages[currentPageIndex];
 
   useEffect(() => {
     try {
@@ -25,10 +48,34 @@ export default function Skills({ onOpenPopup }) {
     }
   }, []);
 
-  const activeCluster =
-    SKILL_CLUSTERS.find((c) => c.id === selectedClusterId) || SKILL_CLUSTERS[0];
+  useEffect(() => {
+    if (!autoFlip) return;
+    const timer = setInterval(() => {
+      setPageDirection(1);
+      setSelectedClusterId((prev) => {
+        const idx = bookPages.findIndex((p) => p.id === prev);
+        const nextIdx = (idx + 1) % bookPages.length;
+        return bookPages[nextIdx].id;
+      });
+    }, 2200);
+    return () => clearInterval(timer);
+  }, [autoFlip, bookPages]);
 
-  const handleSkillClick = (skillName, categoryTitle) => {
+  const goToPage = (nextIndex, dir = 1) => {
+    const wrapped = (nextIndex + bookPages.length) % bookPages.length;
+    setPageDirection(dir);
+    setSelectedClusterId(bookPages[wrapped].id);
+  };
+
+  const handleBookClick = () => {
+    if (!autoFlip) {
+      setAutoFlip(true);
+    }
+    goToPage(currentPageIndex + 1, 1);
+  };
+
+  const handleSkillClick = (e, skillName, categoryTitle) => {
+    e.stopPropagation();
     onOpenPopup({
       type: 'skill',
       eyebrow: 'Technology Profile',
@@ -51,8 +98,11 @@ export default function Skills({ onOpenPopup }) {
           transition={{ duration: 0.5 }}
           className="max-w-3xl"
         >
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-electric">
-            02 // 3D Technology Universe
+          <p className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-electric">
+            <span className="inline-flex items-center justify-center rounded-md bg-electric/10 px-2 py-0.5 font-space text-sm font-extrabold tracking-normal text-electric">
+              02
+            </span>
+            <span>3D Technology Universe</span>
           </p>
           <h2 className="mt-3 font-space text-section-clamp font-bold tracking-tight text-deep-navy">
             The Technologies Behind My Work.
@@ -116,53 +166,154 @@ export default function Skills({ onOpenPopup }) {
             </div>
           </div>
 
-          {/* Right: Readable Selected Cluster Panel */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-[0_18px_45px_rgba(16,24,39,0.05)]">
-              <span className="font-mono text-xs uppercase tracking-widest text-electric">
-                Active Cluster
-              </span>
-              <h3 className="mt-2 font-space text-2xl sm:text-3xl font-bold text-deep-navy">
-                {activeCluster.title}
-              </h3>
-              <p className="mt-2 text-xs font-mono text-slate-500">
-                Click any technology below for contextual project &amp; experience details.
-              </p>
+          {/* Right: Interactive 3D Page-Turning Skills Book */}
+          <div className="lg:col-span-5">
+            <div
+              onClick={handleBookClick}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleBookClick();
+                }
+              }}
+              aria-label="Interactive Skills Book — click to turn pages"
+              className="group relative cursor-pointer select-none"
+              style={{ perspective: '1400px' }}
+            >
+              {/* Stacked Paper Edges (Right & Bottom) */}
+              <div className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-r-3xl rounded-l-lg border border-slate-300 bg-slate-100 shadow-sm" />
+              <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-r-3xl rounded-l-lg border border-slate-300 bg-slate-50 shadow-sm" />
 
-              <div className="mt-6 flex flex-wrap gap-2.5">
-                {activeCluster.skills.map((skill) => (
-                  <motion.button
-                    key={skill}
-                    type="button"
-                    whileHover={{ scale: 1.04, y: -1 }}
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => handleSkillClick(skill, activeCluster.title)}
-                    className="group inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-platinum px-3.5 py-2 font-mono text-xs font-medium text-deep-navy transition-colors hover:border-electric hover:bg-white hover:text-electric"
-                  >
-                    <span>{skill}</span>
-                    <ArrowUpRight className="h-3 w-3 opacity-50 group-hover:opacity-100" />
-                  </motion.button>
-                ))}
-              </div>
-            </div>
+              {/* Main Book Cover + Page */}
+              <div className="relative overflow-hidden rounded-r-3xl rounded-l-lg border border-slate-200 bg-white shadow-[0_22px_50px_rgba(15,23,42,0.1)]">
+                {/* Book Spine */}
+                <div
+                  className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-deep-navy/15 via-slate-200/40 to-transparent"
+                  aria-hidden="true"
+                />
 
-            {/* Development Tools & Fundamentals */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-slate-500">
-                <Wrench className="h-3.5 w-3.5 text-electric" />
-                <span>Development Tools &amp; CS Fundamentals</span>
-              </div>
-              <div className="mt-3.5 flex flex-wrap gap-2">
-                {DEV_TOOLS_SKILLS.map((tool) => (
+                {/* Top Bookmark & Header */}
+                <div className="flex items-center justify-between border-b border-slate-200 bg-platinum/70 pl-8 pr-6 py-4">
+                  <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-electric">
+                    <BookOpen className="h-4 w-4" />
+                    <span>Skills Book</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs font-bold text-deep-navy">
+                      Page {String(currentPageIndex + 1).padStart(2, '0')} / {String(bookPages.length).padStart(2, '0')}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Animated Turning Page Content */}
+                <div className="relative min-h-[310px] pl-8 pr-6 py-6 sm:pl-10 sm:pr-8 sm:py-7">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={activePage.id}
+                      initial={{
+                        opacity: 0,
+                        rotateY: pageDirection > 0 ? 55 : -55,
+                        x: pageDirection > 0 ? 24 : -24,
+                      }}
+                      animate={{ opacity: 1, rotateY: 0, x: 0 }}
+                      exit={{
+                        opacity: 0,
+                        rotateY: pageDirection > 0 ? -55 : 55,
+                        x: pageDirection > 0 ? -24 : 24,
+                      }}
+                      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                      style={{ transformOrigin: 'left center', transformStyle: 'preserve-3d' }}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className="h-2.5 w-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: activePage.color }}
+                        />
+                        <span className="font-mono text-[11px] uppercase tracking-widest text-slate-500">
+                          Domain Skills
+                        </span>
+                      </div>
+
+                      <h3 className="mt-2 font-space text-2xl sm:text-3xl font-bold text-deep-navy">
+                        {activePage.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs font-mono text-slate-500">
+                        Click the book to flip pages · Click any skill to inspect details
+                      </p>
+
+                      <div className="mt-6 flex flex-wrap gap-2.5">
+                        {activePage.skills.map((skill) => (
+                          <motion.button
+                            key={skill}
+                            type="button"
+                            whileHover={{ scale: 1.04, y: -1 }}
+                            whileTap={{ scale: 0.97 }}
+                            onClick={(e) => handleSkillClick(e, skill, activePage.title)}
+                            className="group/chip inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-platinum px-3.5 py-2 font-mono text-xs font-medium text-deep-navy transition-colors hover:border-electric hover:bg-white hover:text-electric"
+                          >
+                            <span>{skill}</span>
+                            <ArrowUpRight className="h-3 w-3 opacity-50 group-hover/chip:opacity-100" />
+                          </motion.button>
+                        ))}
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                {/* Book Controls Footer */}
+                <div
+                  className="flex items-center justify-between border-t border-slate-200 bg-platinum/60 pl-8 pr-6 py-3"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAutoFlip(false);
+                        goToPage(currentPageIndex - 1, -1);
+                      }}
+                      aria-label="Previous skill page"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-deep-navy transition-colors hover:border-electric hover:text-electric"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAutoFlip(false);
+                        goToPage(currentPageIndex + 1, 1);
+                      }}
+                      aria-label="Next skill page"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-deep-navy transition-colors hover:border-electric hover:text-electric"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+
                   <button
-                    key={tool}
                     type="button"
-                    onClick={() => handleSkillClick(tool, 'Development Tools')}
-                    className="rounded-lg border border-slate-200 bg-platinum px-3 py-1.5 font-mono text-xs text-deep-navy transition-colors hover:border-electric hover:text-electric"
+                    onClick={() => setAutoFlip((v) => !v)}
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
+                      autoFlip
+                        ? 'border-electric bg-electric text-white'
+                        : 'border-slate-200 bg-white text-deep-navy hover:border-electric hover:text-electric'
+                    }`}
                   >
-                    {tool}
+                    {autoFlip ? (
+                      <>
+                        <Pause className="h-3 w-3" />
+                        <span>Auto Flipping</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play className="h-3 w-3" />
+                        <span>Auto Flip</span>
+                      </>
+                    )}
                   </button>
-                ))}
+                </div>
               </div>
             </div>
           </div>
