@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #080B12;
+    color: #F8FAFC;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #080B12;
+    color: #F8FAFC;
+  }
+
+  h1, h2 {
+    font-family: 'Space Grotesk', 'Manrope', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  h3, h4 {
+    font-family: 'Manrope', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Responsive editorial clamp helpers */
+.text-hero-clamp {
+  font-size: clamp(2.85rem, 6.2vw, 6.75rem);
+  line-height: 0.96;
+}
+
+.text-section-clamp {
+  font-size: clamp(2.25rem, 4.4vw, 4.5rem);
+  line-height: 1.05;
+}
+
+.text-subhead-clamp {
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  line-height: 1.25;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080B12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B82F6;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Metallic 3D text sweep for Opening Loader */
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.animate-light-sweep {
+  animation: lightSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Print styles for Updated Printable Resume */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume-sheet,
+  #printable-resume-sheet * {
+    visibility: visible;
+  }
+  #printable-resume-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: #ffffff !important;
+    color: #080B12 !important;
+    box-shadow: none !important;
+  }
+}
